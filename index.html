@@ -1,0 +1,277 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pedagio - Remarcacao de Chassis e Vidros LTDA. Informações institucionais e atendimento em Vila Carrão, São Paulo.">
+  <title>Pedagio | Remarcação de Chassis e Vidros</title>
+  <style>
+    :root {
+      --navy: #101d3a;
+      --blue: #174ea6;
+      --cyan: #19c3d5;
+      --orange: #ff9f1c;
+      --ink: #18243b;
+      --muted: #64748b;
+      --light: #f3f7fc;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--light);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .topbar {
+      background: var(--navy);
+      color: #dce8ff;
+      padding: 10px 6%;
+      font-size: 13px;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+    header {
+      background: rgba(255,255,255,.97);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(16,29,58,.08);
+    }
+    .nav {
+      max-width: 1160px;
+      margin: auto;
+      padding: 17px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .brand-icon {
+      width: 43px; height: 43px; border-radius: 13px;
+      display: grid; place-items: center;
+      color: white; font-size: 22px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; margin-top: 4px; }
+    .nav a {
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      color: var(--blue);
+    }
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(25,195,213,.32), transparent 28%),
+        linear-gradient(120deg, #101d3a 0%, #174ea6 65%, #087f9b 100%);
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1160px; margin: auto; padding: 86px 24px 92px;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 45px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 7px 13px; border-radius: 30px;
+      background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.25);
+      color: #baf7ff; font-size: 12px; font-weight: 800; letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(36px, 5vw, 59px); line-height: 1.06; margin: 20px 0; letter-spacing: -1.8px; }
+    .hero p { max-width: 610px; color: #e3efff; font-size: 18px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 13px 20px;
+      border-radius: 9px; font-weight: 800; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(0,0,0,.18); }
+    .btn-primary { background: var(--orange); color: #20243a; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.6); color: white; }
+    .hero-art {
+      min-height: 280px; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 28px; background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .hero-art:before, .hero-art:after {
+      content: ""; position: absolute; border: 2px solid rgba(255,255,255,.15);
+      width: 240px; height: 240px; border-radius: 50%;
+    }
+    .hero-art:after { width: 330px; height: 330px; }
+    .road { z-index: 1; text-align: center; font-size: 76px; filter: drop-shadow(0 10px 15px rgba(0,0,0,.2)); }
+    .road-label { z-index: 1; position: absolute; bottom: 25px; font-weight: 800; letter-spacing: 2px; color: #d9fbff; font-size: 12px; }
+    section { padding: 76px 24px; }
+    .container { max-width: 1100px; margin: auto; }
+    .section-heading { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+    .section-heading span { color: #078da7; text-transform: uppercase; font-size: 12px; letter-spacing: 1.6px; font-weight: 900; }
+    h2 { color: var(--navy); font-size: clamp(28px, 4vw, 39px); line-height: 1.15; margin: 9px 0 12px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: white; border-radius: 17px; padding: 27px;
+      box-shadow: 0 10px 30px rgba(16,29,58,.06); border: 1px solid #e7edf5;
+    }
+    .card-icon {
+      width: 53px; height: 53px; display: grid; place-items: center;
+      border-radius: 15px; background: #e8f8fb; font-size: 26px; margin-bottom: 17px;
+    }
+    .card h3 { color: var(--navy); margin: 0 0 8px; font-size: 19px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0; }
+    .about { background: white; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: center; }
+    .about-panel {
+      background: linear-gradient(145deg, #e8f9fc, #edf2ff);
+      border-radius: 22px; padding: 34px; min-height: 260px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-panel strong { color: var(--blue); font-size: 42px; line-height: 1; }
+    .about-panel span { color: var(--navy); font-weight: 800; font-size: 17px; margin-top: 12px; }
+    .about-copy p { color: var(--muted); }
+    .notice { font-size: 12px; color: #64748b; background: #f8fafc; border-left: 3px solid var(--orange); padding: 12px 14px; border-radius: 5px; }
+    .contact { background: var(--navy); color: white; }
+    .contact h2 { color: white; }
+    .contact .section-heading p { color: #c4d2e9; }
+    .contact-box {
+      max-width: 760px; margin: auto; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15); border-radius: 20px; padding: 30px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 25px;
+    }
+    .contact-item small { display: block; color: #8feaf2; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; font-size: 11px; }
+    .contact-item strong { display: block; margin-top: 7px; font-size: 16px; }
+    footer { background: #0a142b; color: #9eacc5; text-align: center; padding: 24px; font-size: 12px; }
+    footer strong { color: white; }
+    @media (max-width: 760px) {
+      .hero-inner, .about-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 60px; }
+      .hero-art { min-height: 210px; }
+      .cards { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; }
+      .nav { padding: 13px 18px; }
+      .nav a { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">ATENDIMENTO EM VILA CARRÃO · SÃO PAULO – SP</div>
+  <header>
+    <nav class="nav">
+      <div class="brand">
+        <div class="brand-icon">🚘</div>
+        <div>Pedagio<small>CHASSIS &amp; VIDROS</small></div>
+      </div>
+      <a href="#contato">INFORMAÇÕES DE CONTATO ↓</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Informação e atendimento</span>
+          <h1>Seu caminho começa com a informação certa.</h1>
+          <p>Conheça a Pedagio - Remarcacao de Chassis e Vidros LTDA. Uma apresentação institucional para facilitar o acesso às informações da empresa e sua localização.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#empresa">Conheça a empresa</a>
+            <a class="btn btn-outline" href="#contato">Ver endereço</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de veículo e estrada">
+          <div class="road">🚗</div>
+          <div class="road-label">SEGURANÇA · INFORMAÇÃO · MOBILIDADE</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="empresa">
+      <div class="container">
+        <div class="section-heading">
+          <span>O que você encontra aqui</span>
+          <h2>Uma empresa, informações claras.</h2>
+          <p>Consulte os dados institucionais e saiba onde encontrar a empresa em São Paulo.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🛣️</div>
+            <h3>Pedágio</h3>
+            <p>Informações relacionadas ao tema de pedágio, conforme a identificação e a área de atuação informadas pela empresa.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔧</div>
+            <h3>Remarcação de chassis</h3>
+            <p>Consulte diretamente a empresa para confirmar os procedimentos, requisitos e disponibilidade deste serviço.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🪟</div>
+            <h3>Serviços em vidros</h3>
+            <p>Entre em contato presencialmente para obter detalhes sobre os serviços relacionados a vidros automotivos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="container about-grid">
+        <div class="about-panel">
+          <strong>SP</strong>
+          <span>Presença em Vila Carrão, São Paulo</span>
+        </div>
+        <div class="about-copy">
+          <span style="color:#078da7;font-size:12px;font-weight:900;letter-spacing:1.5px;">SOBRE A EMPRESA</span>
+          <h2>Pedagio - Remarcacao de Chassis e Vidros LTDA</h2>
+          <p>Esta página reúne a identificação empresarial e o endereço fornecidos para facilitar a consulta das informações da empresa.</p>
+          <p class="notice">Para confirmar serviços disponíveis, documentos necessários, horários de atendimento e condições, consulte diretamente a empresa. Esta página é institucional e não representa um órgão público ou concessionária de rodovia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container">
+        <div class="section-heading">
+          <span>Localização e dados cadastrais</span>
+          <h2>Encontre nossas informações</h2>
+          <p>Confira o endereço e os dados de identificação da empresa.</p>
+        </div>
+        <div class="contact-box">
+          <div class="contact-item">
+            <small>Endereço</small>
+            <strong>Avenida Conselheiro Carrão, 419<br>Vila Carrão – São Paulo/SP<br>CEP 03403-000</strong>
+          </div>
+          <div class="contact-item">
+            <small>CNPJ</small>
+            <strong>01.383.753/0001-96</strong>
+          </div>
+          <div class="contact-item">
+            <small>Razão social</small>
+            <strong>Pedagio - Remarcacao de Chassis e Vidros LTDA</strong>
+          </div>
+          <div class="contact-item">
+            <small>Localização</small>
+            <strong>Vila Carrão, São Paulo – SP</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Pedagio - Remarcacao de Chassis e Vidros LTDA</strong><br>
+    CNPJ 01.383.753/0001-96 · Avenida Conselheiro Carrão, 419 – São Paulo/SP<br>
+    © 2026 Todos os direitos reservados.
+  </footer>
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Arquivo criado: {path} ({path.stat().st_size} bytes)")
